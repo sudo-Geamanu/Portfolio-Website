@@ -78,31 +78,50 @@ details{border-top:1px solid var(--line);margin-top:20px}summary{cursor:pointer;
   background-size: var(--cell) var(--cell);
   mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
 }
+.hero-grid::before,
 .hero-grid::after {
   position: absolute;
   inset: 0;
   content: "";
   color: var(--orange);
-  opacity: 0;
-  background-image: var(--grid-lines);
   background-size: var(--cell) var(--cell);
+}
+
+.hero-grid::before {
+  background-image: var(--grid-lines), linear-gradient(#ffd9c9, #ffd9c9);
+  mask-image: radial-gradient(
+    ellipse 40% 57% at 20% 41%,
+    #000 8%, transparent 100%
+  );
+  opacity: .31;
+}
+
+.hero-grid::after {
+  background-image: var(--grid-lines);
   mask-image: radial-gradient(circle 115px at var(--grid-x, 50%) var(--grid-y, 50%), #000 18%, transparent);
+  opacity: 0;
   transition: opacity 180ms ease;
 }
-.hero-grid.is-lit::after {
-  opacity: 1;
+
+.hero-grid.is-lit::after { opacity: 1; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-grid::before { animation: hero-grid-entrance 1.65s ease-out both; }
+  .hero-grid.is-lit::before { visibility: hidden; }
+}
+
+@keyframes hero-grid-entrance {
+  0%, 100% { opacity: 0; }
+  25% { opacity: .68; }
 }
 
 @media (max-width: 600px) {
-  .hero-grid {
-    --cell: 14px;
-  }
+  .hero-grid { --cell: 14px; }
+  .hero-grid::before { mask-image: radial-gradient(ellipse 75% 57% at 35% 41%, #000 8%, transparent); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-grid::after {
-    display: none;
-  }
+  .hero-grid::after { display: none; }
 }
 
 .more-projects-heading { margin-top: clamp(32px, 5vw, 56px); }
